@@ -1,0 +1,12 @@
+// ==UserScript==
+// @name         YouTube Lite
+// @namespace    local.youtube-lite
+// @version      0.1.0
+// @description  Giao diện nhẹ cho YouTube trên máy tính, giữ trình phát gốc.
+// @match        https://www.youtube.com/*
+// @run-at       document-start
+// @grant        none
+// @inject-into  page
+// @sandbox      raw
+// @noframes
+// ==/UserScript==

@@ -1,0 +1,71 @@
+{
+  "browser": "161.0.8219.4",
+  "results": [
+    {
+      "lite": false,
+      "ms": 1601,
+      "quality": "720p60",
+      "height": 720,
+      "time": 6,
+      "dom": 6115,
+      "ad": false,
+      "heapMiB": 96.9,
+      "scriptMs": 525,
+      "idleMainMsPerSec": 17
+    },
+    {
+      "lite": true,
+      "ms": 1542,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 19.9,
+      "scriptMs": 94,
+      "idleMainMsPerSec": 7
+    },
+    {
+      "lite": true,
+      "ms": 1648,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 21.1,
+      "scriptMs": 81,
+      "idleMainMsPerSec": 5
+    },
+    {
+      "lite": false,
+      "ms": 1724,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 6305,
+      "ad": false,
+      "heapMiB": 101.6,
+      "scriptMs": 533,
+      "idleMainMsPerSec": 15
+    },
+    {
+      "lite": false,
+      "ms": 2023,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 6334,
+      "ad": false,
+      "heapMiB": 94.5,
+      "scriptMs": 570,
+      "idleMainMsPerSec": 18
+    }
+  ],
+  "failures": [
+    {
+      "lite": true,
+      "reason": "TimeoutError"
+    }
+  ]
+}

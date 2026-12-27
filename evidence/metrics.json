@@ -1,0 +1,86 @@
+{
+  "browser": "161.0.8219.4",
+  "url": "https://www.youtube.com/watch?v=cK_knsoyT3A",
+  "sha256": "cbb2b4013cb1076cec7f4467f73ff3248935511cd1e3d52e07f9043e2f69f6fe",
+  "results": [
+    {
+      "lite": false,
+      "ms": 1553,
+      "quality": "720p60",
+      "height": 720,
+      "time": 6,
+      "dom": 6340,
+      "ad": false,
+      "heapMiB": 100.1,
+      "scriptMs": 540,
+      "idleMainMsPerSec": 19
+    },
+    {
+      "lite": true,
+      "ms": 1839,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 21.6,
+      "scriptMs": 103,
+      "idleMainMsPerSec": 6
+    },
+    {
+      "lite": false,
+      "ms": 1768,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 6154,
+      "ad": false,
+      "heapMiB": 97.1,
+      "scriptMs": 539,
+      "idleMainMsPerSec": 12
+    },
+    {
+      "lite": false,
+      "ms": 1485,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 6141,
+      "ad": false,
+      "heapMiB": 95.4,
+      "scriptMs": 519,
+      "idleMainMsPerSec": 14
+    },
+    {
+      "lite": true,
+      "ms": 1607,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 20.5,
+      "scriptMs": 95,
+      "idleMainMsPerSec": 6
+    }
+  ],
+  "failures": [
+    {
+      "lite": true,
+      "reason": "TimeoutError",
+      "state": {
+        "mode": "lite",
+        "compat": false,
+        "ad": true,
+        "playerState": -1,
+        "ready": 4,
+        "paused": false,
+        "hasVideo": true,
+        "hasPlayer": true,
+        "attempted": false,
+        "time": 8,
+        "visibility": "visible"
+      }
+    }
+  ]
+}

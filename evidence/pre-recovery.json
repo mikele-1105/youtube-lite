@@ -1,0 +1,78 @@
+{
+  "browser": "161.0.8219.4",
+  "results": [
+    {
+      "lite": false,
+      "ms": 1548,
+      "quality": "720p60",
+      "height": 720,
+      "time": 6,
+      "dom": 6333,
+      "ad": false,
+      "heapMiB": 103.7,
+      "scriptMs": 545,
+      "idleMainMsPerSec": 19
+    },
+    {
+      "lite": true,
+      "ms": 1755,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 20.9,
+      "scriptMs": 99,
+      "idleMainMsPerSec": 6
+    },
+    {
+      "lite": true,
+      "ms": 1707,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 19.9,
+      "scriptMs": 101,
+      "idleMainMsPerSec": 7
+    },
+    {
+      "lite": false,
+      "ms": 1451,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 6113,
+      "ad": false,
+      "heapMiB": 97,
+      "scriptMs": 531,
+      "idleMainMsPerSec": 11
+    },
+    {
+      "lite": false,
+      "ms": 1669,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 6320,
+      "ad": false,
+      "heapMiB": 100,
+      "scriptMs": 523,
+      "idleMainMsPerSec": 18
+    },
+    {
+      "lite": true,
+      "ms": 1541,
+      "quality": "720p60",
+      "height": 720,
+      "time": 5,
+      "dom": 644,
+      "ad": false,
+      "heapMiB": 21.5,
+      "scriptMs": 102,
+      "idleMainMsPerSec": 7
+    }
+  ],
+  "failures": []
+}
