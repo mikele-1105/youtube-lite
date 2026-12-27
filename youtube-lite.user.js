@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name         YouTube Lite
 // @namespace    local.youtube-lite
-// @version      0.1.0
+// @version      0.1.1
+// @updateURL    https://raw.githubusercontent.com/mikele-1105/youtube-lite/main/youtube-lite.user.js
+// @downloadURL  https://raw.githubusercontent.com/mikele-1105/youtube-lite/main/youtube-lite.user.js
 // @description  Giao diện nhẹ cho YouTube trên máy tính, giữ trình phát gốc.
 // @match        https://www.youtube.com/*
 // @run-at       document-start

@@ -1,4 +1,4 @@
-# YouTube Lite 0.1.0
+# YouTube Lite
 
 Bản thử nghiệm cho YouTube trên máy tính. Chỉ cần file [youtube-lite.user.js](youtube-lite.user.js). Không có máy chủ riêng, thư viện giao diện hoặc mã tải từ CDN bên ngoài YouTube.
 
@@ -8,6 +8,12 @@ Bản thử nghiệm cho YouTube trên máy tính. Chỉ cần file [youtube-lit
 2. Mở tab mới ở [trang chủ](https://www.youtube.com/) hoặc [video mẫu](https://www.youtube.com/watch?v=cK_knsoyT3A). Nếu tab đang mở, tải lại trang. Giao diện Lite có chữ **YouTube Lite** và nút **Cài đặt** trên cùng.
 3. Thử đổi giao diện, mật độ, ảnh thu nhỏ, độ phân giải và FPS trong **Cài đặt**. Chọn **Áp dụng**. Cấu hình được lưu trong localStorage của www.youtube.com với khóa `yt-lite-settings-v1`.
 4. Chọn **Cài đặt > YouTube gốc** để mở lại trang hiện tại. Khi cần khôi phục thủ công, mở [trang chủ gốc](https://www.youtube.com/?ytlite=off) hoặc [video gốc](https://www.youtube.com/watch?v=cK_knsoyT3A&ytlite=off). Muốn tắt hẳn, tắt script trong trình quản lý rồi tải lại tab.
+
+## Cập nhật tự động
+
+Từ bản 0.1.1, hãy bật kiểm tra cập nhật cho YouTube Lite trong [Tampermonkey](https://www.tampermonkey.net/documentation.php?locale=en&q=update_url) hoặc [Violentmonkey](https://violentmonkey.github.io/api/metadata-block/#downloadurl). Trình quản lý kiểm tra file trên nhánh `main` theo lịch và xử lý bản mới khi `@version` tăng. Bạn có thể yêu cầu kiểm tra ngay trong trình quản lý. YouTube Lite không gọi GitHub khi mở trang YouTube.
+
+**Nếu đang dùng 0.1.0**, hãy kiểm tra cập nhật trong trình quản lý. Nếu bản cũ được dán thủ công hoặc không tìm thấy bản mới, [cài đè từ GitHub](https://raw.githubusercontent.com/mikele-1105/youtube-lite/main/youtube-lite.user.js) một lần. Giữ một bản duy nhất và kiểm tra phiên bản sau khi cài.
 
 ## Cách sử dụng
 
@@ -38,6 +44,7 @@ npm run live
 npm run benchmark
 ```
 
+- Khi phát hành, tăng phiên bản bằng `npm version patch --no-git-tag-version` (hoặc dùng `minor` hay `major`), chạy `npm test` và `npm run smoke`, rồi đưa cả mã nguồn và file đã build lên `main`. Build lấy `@version` từ `package.json`.
 - `npm run build` tạo lại file duy nhất. `npm test` build và chạy các kiểm thử đơn vị.
 - `npm run smoke` chặn mạng bằng fixture trong hai trình duyệt, kiểm tra giao diện, điều hướng, cài đặt, chế độ tương thích và tắt script.
 - `npm run live` mở video mẫu trong hồ sơ tạm, kiểm tra phát, bình luận, bản chép lời, tìm kiếm, phân trang và trang chủ. Không dùng tài khoản cá nhân. Kết quả có thể thay đổi theo nội dung và vùng.
