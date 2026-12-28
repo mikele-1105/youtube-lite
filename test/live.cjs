@@ -54,7 +54,14 @@ async function run(engine) {
     await page.locator('.logo').click();
     await page.waitForSelector('nav a:first-child[aria-current]');
     await page.waitForTimeout(500);
-    await measure('home');
+    const home = await measure('home');
+    if (await page.locator('.more').isVisible()) {
+      await page.locator('.more').click();
+      await page.waitForFunction(n=>document.querySelectorAll('.card').length>n,home.cards);
+      const links = await page.locator('.card').evaluateAll(cards=>cards.map(card=>card.href));
+      assert.equal(new Set(links).size,links.length);
+      console.log('home after pagination',links.length);
+    }
   } finally {await browser.close()}
 }
 fs.mkdirSync('test-results',{recursive:true});

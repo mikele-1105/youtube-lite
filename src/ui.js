@@ -155,16 +155,13 @@ function list(container, view, type, signal) {
   let shown = 0;
   const more = button('Tải thêm', async () => {
     more.disabled = true;
+    more.textContent = 'Đang tải…';
     try {
       if (shown + count > view.items.length && view.continuation) {
-        const path = type === 'search' ? 'search' : type === 'related' ? 'next' : 'browse';
-        const data = await api(path,{ continuation:view.continuation },signal);
+        await loadMore(view,type,signal);
         if (signal?.aborted) return;
-        const next = parseFeed(data,type);
-        const seen = new Set(view.items.map(item => item.url));
-        view.items.push(...next.items.filter(item => !seen.has(item.url)));
-        view.continuation = next.continuation === view.continuation ? '' : next.continuation;
       }
+      container.querySelector('.recovery')?.remove();
       draw(shown + count);
     } catch {
       if (!signal?.aborted) {

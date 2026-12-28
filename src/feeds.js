@@ -107,8 +107,12 @@ function parseFeed(data, kind) {
   } else if (contents?.twoColumnSearchResultsRenderer) {
     visit(contents.twoColumnSearchResultsRenderer.primaryContents);
   } else {
-    visit(data?.onResponseReceivedActions || data?.onResponseReceivedCommands ||
-      data?.onResponseReceivedEndpoints || data?.continuationContents || data);
+    // An empty action list can accompany a continuation in a different envelope.
+    for (const group of [data?.onResponseReceivedActions, data?.onResponseReceivedCommands,
+      data?.onResponseReceivedEndpoints, data?.continuationContents, data]) {
+      visit(group);
+      if (items.length || continuation) break;
+    }
   }
   if (kind === 'search') searchFilters(data?.header);
   return { items, continuation, filters };

@@ -92,8 +92,8 @@ async function request(url, options = {}, signal) {
   return response;
 }
 
-async function initial(url, signal) {
-  const response = await request(url, {}, signal);
+async function initial(url, signal, cache = 'default') {
+  const response = await request(url, { cache }, signal);
   if (new URL(response.url).pathname !== new URL(url, location.href).pathname) throw Error('Redirect');
   const html = kind === 'watch' && response.body ? await watchHTML(response) : await response.text();
   const data = readObject(html, /ytInitialData\s*=\s*\{/);
@@ -102,15 +102,56 @@ async function initial(url, signal) {
   return { data, config, raw:readObject(html, /ytInitialPlayerResponse\s*=\s*\{/) };
 }
 
-async function api(path, body, signal) {
+async function api(path, body, signal, context = cfg.INNERTUBE_CONTEXT) {
   if (!['next','search','browse','get_transcript','get_panel'].includes(path)) throw Error('Unknown API');
   const response = await request('/youtubei/v1/' + path + '?prettyPrint=false', {
     method:'POST',
     headers:{ 'Content-Type':'application/json', 'X-Youtube-Client-Name':String(cfg.INNERTUBE_CONTEXT_CLIENT_NAME || 1),
-      'X-Youtube-Client-Version':cfg.INNERTUBE_CLIENT_VERSION },
-    body:JSON.stringify({ ...body, context:cfg.INNERTUBE_CONTEXT })
+      'X-Youtube-Client-Version':context?.client?.clientVersion || cfg.INNERTUBE_CLIENT_VERSION },
+    body:JSON.stringify({ ...body, context })
   }, signal);
   return response.json();
+}
+
+async function loadMore(view, type, signal) {
+  const path = type === 'search' ? 'search' : type === 'related' ? 'next' : 'browse';
+  const seen = new Set(view.items.map(item => item.url));
+  const first = view.continuation;
+  for (let attempt = 0; !view.refreshHome && attempt < 2; attempt++) {
+    const continuation = view.continuation;
+    const data = await api(path, { continuation }, signal, view.context);
+    signal?.throwIfAborted();
+    // A guest continuation cannot extend the signed-in feed. Remember this only for this view.
+    if (type === 'home' && view.loggedIn && data.responseContext?.mainAppWebResponseContext?.loggedOut) {
+      view.refreshHome = true;
+      break;
+    }
+    const next = parseFeed(data,type);
+    const fresh = next.items.filter(item => !seen.has(item.url));
+    const cursor = next.continuation === first || next.continuation === continuation ? '' : next.continuation;
+    if (fresh.length || type !== 'home') {
+      view.items.push(...fresh);
+      view.continuation = cursor;
+      return;
+    }
+    // Skip one batch of duplicates or filtered items, never follow cursors indefinitely.
+    if (!cursor) break;
+    view.continuation = cursor;
+    if (attempt === 1) throw Error('No new recommendations');
+  }
+
+  // Home can return an empty continuation even though a fresh feed has new videos.
+  const page = await initial('/',signal,'no-store');
+  signal.throwIfAborted();
+  if (view.loggedIn && !page.config.LOGGED_IN) throw Error('Home session changed');
+  const home = parseFeed(page.data,'home');
+  const added = home.items.filter(item => !seen.has(item.url));
+  if (home.continuation || added.length) {
+    view.context = page.config.INNERTUBE_CONTEXT;
+    view.continuation = home.continuation;
+  }
+  if (!added.length) throw Error('No new recommendations');
+  view.items.push(...added);
 }
 
 async function boot() {
@@ -177,6 +218,8 @@ async function navigate(url, action, data) {
         account(data);
       }
       view = parseFeed(data, type);
+      view.context = cfg.INNERTUBE_CONTEXT;
+      view.loggedIn = cfg.LOGGED_IN;
       views.set(url.href, view);
       if (views.size > 3) views.delete(views.keys().next().value);
     }
